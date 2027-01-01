@@ -1,0 +1,118 @@
+# Lilith sobre DeepSeek Harness: lo que cambia respecto de la versión web de fábrica.
+
+# ── La cuenta y el modelo son los de Lilith ────────────────────────────────────────────────────────────────────────
+- id: deepseek-account
+  config:
+    platformOrigin: https://lilith.workhub.group
+    harnessOrigin: https://lilith.workhub.group
+    inferenceOrigin: https://lilith.workhub.group
+- id: llm-deepseek-account
+  config:
+    baseURL: https://lilith.workhub.group/anthropic
+    # Pensar poco por defecto: contesta antes y gasta menos. Cada uno puede subirlo desde la pantalla.
+    reasoningEffort: low
+    maxTokens: 32768
+    defaultContextWindow: 200000
+    # El modelo corre en una placa propia y puede estar despertándose: se le tiene más paciencia que a un servicio grande.
+    streamIdleTimeoutMs: 600000
+- id: agent-default-model
+  config:
+    provider: deepseek-account
+    model: lilith
+
+# ── Nada sale hacia servidores de DeepSeek ─────────────────────────────────────────────────────────────────────────
+- id: llm-deepseek
+  disabled: true
+- id: session-log-deepseek
+  disabled: true
+- id: plugin-package-inventory-deepseek
+  disabled: true
+- id: session-telemetry-otel
+  disabled: true
+- id: desktop-product-telemetry
+  disabled: true
+- id: product-analytics
+  disabled: true
+- id: deepseek-chat-import
+  disabled: true
+- id: message-feedback
+  disabled: true
+- id: ui-message-feedback
+  disabled: true
+- id: command-feedback
+  disabled: true
+# La búsqueda en la web pasa por el servidor de Lilith, igual que el modelo.
+- id: web-search-deepseek
+  config:
+    baseURL: https://lilith.workhub.group/anthropic/v1
+    model: lilith-buscar
+    maxUses: 3
+    maxTokens: 4096
+
+- id: ui-plugin-manager
+  disabled: true
+- id: entry-customization
+  disabled: true
+- id: ui-connector-account
+  disabled: true
+- id: mcp-account
+  disabled: true
+- id: upstream-skills
+  disabled: true
+- id: web-deepseek-api
+  disabled: true
+- id: ui-settings-session-log
+  disabled: true
+# Le cuenta al modelo dónde está el código del harness: a la persona no le sirve.
+- id: harness-dev-context
+  disabled: true
+# Abrirla desde otro aparato: la app sólo escucha en esta computadora.
+- id: remote-connection
+  disabled: true
+- id: ui-settings-subagent
+  disabled: true
+- id: ui-agent-team
+  disabled: true
+
+# ── Una sola placa atiende de a un pedido: nada de llamadas de adorno que hagan esperar a la persona ───────────────
+- id: session-title-llm
+  disabled: true
+- id: action-cards
+  disabled: true
+- id: client-ui-action-cards
+  disabled: true
+- id: creation-recommendations
+  disabled: true
+- id: client-ui-creation-recommendations
+  disabled: true
+- id: plugin-recommendations
+  disabled: true
+- id: client-ui-plugin-recommendations
+  disabled: true
+
+# ── La cara ────────────────────────────────────────────────────────────────────────────────────────────────────────
+- id: ui-brand-official
+  disabled: true
+- id: ui-settings-account
+  config:
+    contactFormUrl: https://lilith.workhub.group/ayuda/
+- id: locale
+  config:
+    preference: es-ar
+- id: ui-theme
+  config:
+    preference: dark
+- id: workspace-controller
+  config:
+    documentsDirectory: !!js process.env.LILITH_DOCUMENTOS || undefined
+- id: skill-office
+  disabled: true
+- id: office-kit
+  disabled: true
+
+- id: system-prompt
+  config:
+    personaPrefix: You are Lilith Community, a desktop coding assistant by Workhub.
+- insert:
+    - id: lilith
+      name: '@workhub/lilith'

@@ -1,0 +1,115 @@
+/* Eclipse · el arte se carga desde el paquete, sin pedidos de red. */
+html {
+  --ec-luz:#d7b4ff; --ec-tinta:#1c102a; --ec-fondo:#0e0e17; --ec-panel:#191823;
+  --ec-burbuja:#30233f; --ec-borde:#9f7dc2; --ec-arte:url("FONDO_WEBP");
+  --lilith-marca:var(--ec-luz);
+}
+html.lilith-pentest {
+  --ec-luz:#93fb9f; --ec-tinta:#061e12; --ec-fondo:#060f0e; --ec-panel:#0c1a17;
+  --ec-burbuja:#18352a; --ec-borde:#63b67d; --lilith-marca:var(--ec-luz);
+}
+html[data-ds-theme-source=light] {--lilith-marca:#7933c9;--ec-borde:#8666ab;--ec-panel:#fff;--ec-burbuja:#f0e6ff}
+html.lilith-pentest[data-ds-theme-source=light] {--lilith-marca:#167542;--ec-borde:#319b60;--ec-burbuja:#e4f8ea}
+html.lilith-pentest:not([data-ds-theme-source=light]) body {
+  --dsw-alias-bg-base:var(--ec-fondo)!important; --dsw-specific-sidebar-fill:#050c0b!important;
+  --dsw-specific-sidebar-nav-item-active:#132e23!important;
+}
+html:not([data-ds-theme-source=light]) body {--dsw-alias-brand-text:var(--ec-luz)!important}
+html.lilith-pentest #lilith-hacker {opacity:.14}
+html.lilith-pentest #lilith-palo {filter:none}
+html #lilith-palo {background:var(--ec-fondo);border-right:1px solid color-mix(in srgb,var(--ec-luz) 18%,transparent)}
+html #lilith-pie {background:var(--ec-borde)}
+button[class*="_newSession"][aria-label], [data-composer-card] button[class*="_primary"]:not([aria-label="Parar"]), [aria-labelledby="lilith-hola"] button {
+  background:var(--ec-luz)!important;color:var(--ec-tinta)!important;border-radius:10px!important;
+  font-weight:600;transition:filter .18s;
+}
+button[class*="_newSession"] svg[data-icon] {color:var(--ec-tinta)!important;--lilith-segundo:currentColor!important}
+button[class*="_newSession"]:hover,[data-composer-card] button[class*="_primary"]:hover {filter:brightness(1.1)}
+[data-composer-card] {
+  background:var(--ec-panel)!important;border-radius:17px!important;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ec-borde) 70%,transparent),0 5px 20px #0001!important;
+}
+[data-composer-card]:focus-within {
+  box-shadow:inset 0 0 0 1px var(--ec-luz),0 0 24px color-mix(in srgb,var(--ec-luz) 8%,transparent)!important;
+}
+html[data-ds-theme-source=light] [data-composer-card]:focus-within {outline:2px solid var(--ec-borde)}
+[data-message-bubble] {background:var(--ec-burbuja)!important;border-radius:16px 16px 5px 16px!important}
+[class*="_composerHero"]:has(.ec-inicio) {padding-bottom:clamp(0px,7vh,80px)}
+[class*="_headline"]:has(.ec-inicio) {display:block}
+[class*="_fishHitbox"]:has(.ec-inicio), [class*="_fishHitbox"]:has(.ec-inicio) [data-slot-item] {display:block;width:100%}
+[class*="_fishHitbox"]:has(.ec-inicio) + [class*="_titleGroup"] {display:none}
+.ec-inicio, .ec-portada {
+  display:block;position:relative;isolation:isolate;container-type:inline-size;
+  color:#fff;line-height:1.03;user-select:none;
+}
+.ec-inicio {
+  width:min(var(--ec-ancho,100%),1280px,125vh);
+  min-width:100%;left:50%;transform:translateX(-50%);
+}
+.ec-portada {overflow:hidden;border-radius:16px}
+.ec-portada>svg {position:absolute;top:44%;left:7%;width:28%;height:auto;color:white!important}
+.ec-paisaje {
+  display:block;position:relative;width:100%;aspect-ratio:3;pointer-events:none;
+  background:var(--ec-arte) center top/100% 200% no-repeat;color:#dda7ff;
+}
+.ec-inicio .ec-paisaje {mask-image:linear-gradient(transparent,#000 10%,#000 82%,transparent),linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
+.ec-ideas {display:none}
+[class*="_composerHero"] .ec-ideas {display:block;order:10;container-type:inline-size}
+.ec-ideas>div {text-align:center;padding:7px 0}
+.ec-ideas button {background:none;color:inherit;display:inline-flex;align-items:center;gap:10px;padding:4px 4%;font:inherit;font-size:14px;border:none;cursor:pointer}
+.ec-ideas button+button {border-left:1px solid #918caa52}
+.ec-ideas button:hover:enabled {color:var(--dsw-alias-brand-text)}
+.ec-ideas button:disabled {opacity:.48;cursor:default}
+@container (max-width:580px){.ec-ideas button{font-size:12px;padding:4px 2%;gap:5px}}
+@container (max-width:425px){.ec-ideas button{flex-direction:column;font-size:11px}}
+@container (max-width:330px){.ec-ideas>div{display:none!important}}
+.ec-cielo {position:absolute;inset:0;width:100%;height:100%}
+.ec-saludo {
+  position:absolute;left:6%;top:46%;transform:translateY(-50%);font-weight:710;
+  font-size:clamp(16px,4.55cqw,57px);letter-spacing:-.044em;text-shadow:0 2px 16px #08081a,0 0 6px #08081a;
+}
+.ec-saludo strong {display:block;color:var(--ec-luz);font-weight:inherit}
+.ec-verde, .ec-radar, .lilith-pentest .ec-normal {display:none}
+.lilith-pentest .ec-verde, .lilith-pentest .ec-radar {display:block}
+.lilith-pentest .ec-paisaje {background-position:center bottom;color:#99ff81}
+.ec-ojos {transform:translate(1223px,163px);opacity:0}
+.lilith-pentest .ec-ojos {transform:translate(1264px,162px)}
+.ec-ala {transform:translate(1320px,181px);opacity:0}
+.lilith-pentest .ec-ala {transform:translate(1357px,185px)}
+.ec-radar {transform-origin:1175px 171px}
+.ec-actividad {
+  display:flex;align-items:center;justify-content:space-between;gap:4px;box-sizing:border-box;
+  width:calc(100% - 32px);max-width:var(--dsh-composer-card-max-width);margin:0 auto 4px;
+  padding:0 16px;height:78px;color:var(--ec-luz);background:linear-gradient(105deg,#101019,var(--ec-burbuja));
+  border-radius:14px;border:1px solid var(--ec-borde);overflow:hidden;user-select:none;
+}
+html[data-ds-theme-source=light] .ec-actividad {background:#14141c}
+.ec-actividad span {font-size:14px;font-weight:600}
+.ec-actividad i {display:block;margin-top:9px;width:100%;height:4px;border-radius:2px;overflow:hidden;background:#ffffff1f}
+.ec-actividad i:before {content:"";display:block;width:36%;height:100%;background:currentColor}
+.ec-imp {height:100%;width:min(43%,150px);overflow:visible}
+.ec-sombra {opacity:.35}
+@media(max-height:650px){.ec-actividad{height:50px}.ec-inicio{width:min(var(--ec-ancho,100%),106vh);min-width:0}}
+@media(max-height:510px){[class*="_composerHero"] .ec-ideas{display:none}.ec-inicio{width:min(100%,72vh)}}
+@media(prefers-reduced-motion:no-preference) {
+  .ec-estrella {animation:ec-luz 2.8s steps(4) infinite}
+  .ec-ojos {animation:ec-blink 5.4s step-end infinite}
+  .ec-ala {animation:ec-aleteo 4s step-end infinite}
+  .ec-radar {animation:ec-barrido 3s steps(20) infinite}
+  .ec-mano {animation:ec-tecla .36s steps(2) infinite alternate}
+  .ec-otra {animation-delay:-.36s}
+  .ec-vuelo {animation:ec-vuelo 1.2s steps(3) infinite alternate;transform-origin:49px 24px}
+  .ec-parpadeo {animation:ec-ojitos 4.8s step-end infinite}
+  .ec-actividad i:before {animation:ec-avance 1.5s ease-in-out infinite alternate}
+}
+@keyframes ec-blink {0%,46%,51%,94%{opacity:0}44%,49%,92%{opacity:1}}
+@keyframes ec-ojitos {0%,47%,51%{opacity:1}44%,49%{opacity:0}}
+@keyframes ec-aleteo {0%,36%,46%,55%{opacity:0}28%,41%,50%{opacity:1}}
+@keyframes ec-luz {0%,100%{opacity:.1}50%{opacity:1}}
+@keyframes ec-barrido {to{transform:rotate(360deg)}}
+@keyframes ec-tecla {to{transform:translateY(-2px)}}
+@keyframes ec-vuelo {to{transform:rotate(-15deg)}}
+@keyframes ec-avance {to{transform:translateX(178%)}}
+
+[aria-labelledby="lilith-hola"] button.ec-explore {background: transparent !important; color: #d8bcff !important; border: 1px solid #594671 !important}
+[aria-labelledby="lilith-hola"] button.ec-explore:hover {background:#211830 !important}
